@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SIPES - Sistem Perpustakaan Sekolah</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-icon"><i class="bi bi-book-half"></i></div>
+        <div><div class="brand-name">SIPES</div><small>Perpustakaan Sekolah</small></div>
+      </div>
+      <div class="menu-label">MENU UTAMA</div>
+      <nav class="nav flex-column" id="mainNav">
+        <a class="nav-link active" href="#beranda" data-page="beranda"><i class="bi bi-grid-1x2"></i> Beranda</a>
+        <a class="nav-link" href="#anggota" data-page="anggota"><i class="bi bi-people"></i> Data Anggota</a>
+        <a class="nav-link" href="#buku" data-page="buku"><i class="bi bi-book"></i> Data Buku</a>
+        <a class="nav-link" href="#peminjaman" data-page="peminjaman"><i class="bi bi-journal-arrow-up"></i> Peminjaman</a>
+        <a class="nav-link" href="#pengembalian" data-page="pengembalian"><i class="bi bi-journal-check"></i> Pengembalian</a>
+        <a class="nav-link" href="#laporan" data-page="laporan"><i class="bi bi-bar-chart"></i> Laporan</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><i class="bi bi-info-circle"></i><div><b>Informasi</b><small>Website simulasi front-end untuk proyek akhir.</small></div></div>
+        <div class="profile-mini"><div class="avatar">P</div><div><b>Petugas Perpustakaan</b><small>Administrator</small></div></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="btn btn-light menu-toggle" id="menuToggle" aria-label="Buka menu"><i class="bi bi-list"></i></button>
+        <div><div class="top-title" id="topTitle">Beranda</div><div class="top-subtitle">Sistem Informasi Perpustakaan Sekolah</div></div>
+        <div class="ms-auto d-flex align-items-center gap-2">
+          <span class="date-label" id="todayLabel"></span>
+          <div class="top-avatar">P</div>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <!-- BERANDA -->
+        <section class="page-section active" id="page-beranda">
+          <div class="welcome-panel">
+            <div><span class="eyebrow">DASHBOARD PERPUSTAKAAN</span><h1>Selamat Datang, Petugas!</h1><p>Kelola data buku, anggota, serta transaksi perpustakaan dengan lebih mudah.</p></div>
+            <div class="welcome-art"><i class="bi bi-book-half"></i></div>
+          </div>
+          <div class="row g-3 stats-row">
+            <div class="col-6 col-xl-3"><div class="stat-card"><div class="stat-icon blue"><i class="bi bi-book"></i></div><div class="stat-label">Total Buku</div><div class="stat-number" id="statBooks">0</div><small>Judul buku terdaftar</small></div></div>
+            <div class="col-6 col-xl-3"><div class="stat-card"><div class="stat-icon purple"><i class="bi bi-people"></i></div><div class="stat-label">Total Anggota</div><div class="stat-number" id="statMembers">0</div><small>Anggota perpustakaan</small></div></div>
+            <div class="col-6 col-xl-3"><div class="stat-card"><div class="stat-icon orange"><i class="bi bi-journal-arrow-up"></i></div><div class="stat-label">Sedang Dipinjam</div><div class="stat-number" id="statBorrowed">0</div><small>Transaksi aktif</small></div></div>
+            <div class="col-6 col-xl-3"><div class="stat-card"><div class="stat-icon green"><i class="bi bi-journal-check"></i></div><div class="stat-label">Dikembalikan</div><div class="stat-number" id="statReturned">0</div><small>Transaksi selesai</small></div></div>
+          </div>
+          <div class="row g-3 mt-1">
+            <div class="col-lg-7"><div class="panel-card h-100"><div class="panel-heading"><div><h5>Transaksi Terbaru</h5><p>Daftar peminjaman terakhir</p></div><button class="btn btn-sm btn-outline-primary" data-go="peminjaman">Lihat semua</button></div><div class="table-responsive"><table class="table align-middle"><thead><tr><th>ID</th><th>Anggota</th><th>Buku</th><th>Status</th></tr></thead><tbody id="recentTransactions"></tbody></table></div></div></div>
+            <div class="col-lg-5"><div class="panel-card h-100"><div class="panel-heading"><div><h5>Informasi Sistem</h5><p>Ringkasan pengelolaan</p></div><i class="bi bi-info-circle text-primary fs-5"></i></div><div class="info-list"><div><i class="bi bi-check-circle-fill"></i><span>Data tersimpan pada browser melalui Local Storage.</span></div><div><i class="bi bi-check-circle-fill"></i><span>Transaksi peminjaman mengurangi stok buku.</span></div><div><i class="bi bi-check-circle-fill"></i><span>Pengembalian menambah stok buku kembali.</span></div><div><i class="bi bi-check-circle-fill"></i><span>Data dapat dicari dan dikelola melalui menu.</span></div></div></div></div>
+          </div>
+        </section>
+
+        <!-- ANGGOTA -->
+        <section class="page-section" id="page-anggota">
+          <div class="section-heading"><div><span class="eyebrow">DATA MASTER</span><h2>Data Anggota</h2><p>Kelola informasi anggota perpustakaan sekolah.</p></div><button class="btn btn-primary" id="addMemberBtn"><i class="bi bi-plus-lg me-1"></i> Tambah Anggota</button></div>
+          <div class="panel-card"><div class="toolbar"><div class="search-box"><i class="bi bi-search"></i><input id="memberSearch" class="form-control" placeholder="Cari nama, NIS, atau kelas..."></div><span class="result-count" id="memberCount"></span></div>
+            <div class="table-responsive"><table class="table table-hover align-middle"><thead><tr><th>ID Anggota</th><th>Nama</th><th>NIS</th><th>Kelas</th><th>No. Telepon</th><th>Tgl. Daftar</th><th>Aksi</th></tr></thead><tbody id="memberTable"></tbody></table></div>
+          </div>
+        </section>
+
+        <!-- BUKU -->
+        <section class="page-section" id="page-buku">
+          <div class="section-heading"><div><span class="eyebrow">DATA MASTER</span><h2>Data Buku</h2><p>Kelola koleksi dan ketersediaan buku perpustakaan.</p></div><button class="btn btn-primary" id="addBookBtn"><i class="bi bi-plus-lg me-1"></i> Tambah Buku</button></div>
+          <div class="panel-card"><div class="toolbar"><div class="search-box"><i class="bi bi-search"></i><input id="bookSearch" class="form-control" placeholder="Cari judul, pengarang, atau penerbit..."></div><span class="result-count" id="bookCount"></span></div>
+            <div class="table-responsive"><table class="table table-hover align-middle"><thead><tr><th>ID Buku</th><th>Judul Buku</th><th>Pengarang</th><th>Penerbit</th><th>Tahun</th><th>Stok</th><th>Aksi</th></tr></thead><tbody id="bookTable"></tbody></table></div>
+          </div>
+        </section>
+
+        <!-- PEMINJAMAN -->
+        <section class="page-section" id="page-peminjaman">
+          <div class="section-heading"><div><span class="eyebrow">DATA TRANSAKSI</span><h2>Peminjaman Buku</h2><p>Catat transaksi peminjaman buku oleh anggota.</p></div><button class="btn btn-primary" id="addLoanBtn"><i class="bi bi-plus-lg me-1"></i> Peminjaman Baru</button></div>
+          <div class="panel-card"><div class="toolbar"><div class="search-box"><i class="bi bi-search"></i><input id="loanSearch" class="form-control" placeholder="Cari ID, nama anggota, atau judul buku..."></div><select class="form-select filter-select" id="loanFilter"><option value="">Semua Status</option><option>Dipinjam</option><option>Dikembalikan</option></select></div>
+            <div class="table-responsive"><table class="table table-hover align-middle"><thead><tr><th>ID Pinjam</th><th>Anggota</th><th>Buku</th><th>Tgl. Pinjam</th><th>Batas Kembali</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="loanTable"></tbody></table></div>
+          </div>
+        </section>
+
+        <!-- PENGEMBALIAN -->
+        <section class="page-section" id="page-pengembalian">
+          <div class="section-heading"><div><span class="eyebrow">DATA TRANSAKSI</span><h2>Pengembalian Buku</h2><p>Lihat transaksi selesai dan catatan denda pengembalian.</p></div></div>
+          <div class="panel-card"><div class="toolbar"><div class="search-box"><i class="bi bi-search"></i><input id="returnSearch" class="form-control" placeholder="Cari ID transaksi, anggota, atau buku..."></div><span class="result-count" id="returnCount"></span></div>
+            <div class="table-responsive"><table class="table table-hover align-middle"><thead><tr><th>ID Kembali</th><th>ID Pinjam</th><th>Anggota</th><th>Buku</th><th>Tgl. Kembali</th><th>Denda</th></tr></thead><tbody id="returnTable"></tbody></table></div>
+          </div>
+        </section>
+
+        <!-- LAPORAN -->
+        <section class="page-section" id="page-laporan">
+          <div class="section-heading"><div><span class="eyebrow">INFORMASI</span><h2>Laporan Perpustakaan</h2><p>Ringkasan data master dan transaksi perpustakaan.</p></div><button class="btn btn-outline-primary" id="printReport"><i class="bi bi-printer me-1"></i> Cetak Laporan</button></div>
+          <div class="row g-3 mb-3">
+            <div class="col-md-4"><div class="report-box"><small>Total Judul Buku</small><strong id="reportBooks">0</strong></div></div>
+            <div class="col-md-4"><div class="report-box"><small>Total Anggota</small><strong id="reportMembers">0</strong></div></div>
+            <div class="col-md-4"><div class="report-box"><small>Total Transaksi</small><strong id="reportLoans">0</strong></div></div>
+          </div>
+          <div class="panel-card mb-3"><div class="panel-heading"><div><h5>Rekap Status Peminjaman</h5><p>Perbandingan transaksi aktif dan selesai</p></div></div><div class="report-bars"><div><div class="d-flex justify-content-between"><span>Dipinjam</span><b id="borrowedLabel">0</b></div><div class="progress"><div class="progress-bar bg-warning" id="borrowedBar"></div></div></div><div><div class="d-flex justify-content-between"><span>Dikembalikan</span><b id="returnedLabel">0</b></div><div class="progress"><div class="progress-bar bg-success" id="returnedBar"></div></div></div></div></div>
+          <div class="panel-card"><div class="panel-heading"><div><h5>Daftar Stok Buku</h5><p>Informasi stok koleksi saat ini</p></div></div><div class="table-responsive"><table class="table align-middle"><thead><tr><th>Judul Buku</th><th>Pengarang</th><th>Stok Tersedia</th></tr></thead><tbody id="stockReport"></tbody></table></div></div>
+        </section>
+      </div>
+      <footer class="footer">© 2026 SIPES - Sistem Informasi Perpustakaan Sekolah <span>Proyek Akhir Desain Web</span></footer>
+    </main>
+  </div>
+
+  <!-- Modal Anggota -->
+  <div class="modal fade" id="memberModal" tabindex="-1"><div class="modal-dialog modal-lg modal-dialog-centered"><div class="modal-content"><form id="memberForm">
+    <div class="modal-header"><div><h5 class="modal-title" id="memberModalTitle">Tambah Anggota</h5><small class="text-muted">Masukkan informasi anggota perpustakaan.</small></div><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+    <div class="modal-body"><input type="hidden" id="memberId"><div class="row g-3">
+      <div class="col-md-6"><label class="form-label">Nama Lengkap *</label><input class="form-control" id="memberName" required maxlength="70"></div>
+      <div class="col-md-6"><label class="form-label">NIS *</label><input class="form-control" id="memberNis" required maxlength="20"></div>
+      <div class="col-md-6"><label class="form-label">Kelas *</label><input class="form-control" id="memberClass" required placeholder="Contoh: VIII-A"></div>
+      <div class="col-md-6"><label class="form-label">Nomor Telepon</label><input class="form-control" id="memberPhone" maxlength="20"></div>
+      <div class="col-md-6"><label class="form-label">Alamat</label><input class="form-control" id="memberAddress"></div>
+      <div class="col-md-6"><label class="form-label">Tanggal Pendaftaran *</label><input type="date" class="form-control" id="memberDate" required></div>
+    </div></div><div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button><button class="btn btn-primary" type="submit">Simpan Data</button></div>
+  </form></div></div></div>
+
+  <!-- Modal Buku -->
+  <div class="modal fade" id="bookModal" tabindex="-1"><div class="modal-dialog modal-lg modal-dialog-centered"><div class="modal-content"><form id="bookForm">
+    <div class="modal-header"><div><h5 class="modal-title" id="bookModalTitle">Tambah Buku</h5><small class="text-muted">Masukkan informasi koleksi buku.</small></div><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+    <div class="modal-body"><input type="hidden" id="bookId"><div class="row g-3">
+      <div class="col-md-6"><label class="form-label">Judul Buku *</label><input class="form-control" id="bookTitle" required></div>
+      <div class="col-md-6"><label class="form-label">Pengarang *</label><input class="form-control" id="bookAuthor" required></div>
+      <div class="col-md-6"><label class="form-label">Penerbit *</label><input class="form-control" id="bookPublisher" required></div>
+      <div class="col-md-3"><label class="form-label">Tahun Terbit *</label><input type="number" min="1900" max="2100" class="form-control" id="bookYear" required></div>
+      <div class="col-md-3"><label class="form-label">Stok *</label><input type="number" min="0" class="form-control" id="bookStock" required></div>
+    </div></div><div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button><button class="btn btn-primary" type="submit">Simpan Data</button></div>
+  </form></div></div></div>
+
+  <!-- Modal Peminjaman -->
+  <div class="modal fade" id="loanModal" tabindex="-1"><div class="modal-dialog modal-lg modal-dialog-centered"><div class="modal-content"><form id="loanForm">
+    <div class="modal-header"><div><h5 class="modal-title">Peminjaman Baru</h5><small class="text-muted">Pilih anggota dan buku yang akan dipinjam.</small></div><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+    <div class="modal-body"><div class="row g-3">
+      <div class="col-md-6"><label class="form-label">Anggota *</label><select class="form-select" id="loanMember" required></select></div>
+      <div class="col-md-6"><label class="form-label">Buku *</label><select class="form-select" id="loanBook" required></select></div>
+      <div class="col-md-6"><label class="form-label">Tanggal Pinjam *</label><input type="date" class="form-control" id="loanDate" required></div>
+      <div class="col-md-6"><label class="form-label">Tanggal Kembali *</label><input type="date" class="form-control" id="loanDue" required></div>
+    </div><div class="alert alert-info small mt-3 mb-0">Stok buku akan berkurang satu setelah transaksi disimpan.</div></div>
+    <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button><button class="btn btn-primary" type="submit">Simpan Peminjaman</button></div>
+  </form></div></div></div>
+
+  <!-- Detail Modal -->
+  <div class="modal fade" id="detailModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h5 class="modal-title">Detail Transaksi</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body" id="detailContent"></div><div class="modal-footer"><button class="btn btn-light" data-bs-dismiss="modal">Tutup</button></div></div></div></div>
+
+  <div class="toast-container position-fixed bottom-0 end-0 p-3"><div id="appToast" class="toast border-0" role="alert"><div class="d-flex"><div class="toast-body" id="toastMessage">Berhasil.</div><button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast"></button></div></div></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
